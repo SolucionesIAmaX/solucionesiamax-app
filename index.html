@@ -682,7 +682,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 ââââââââââââââââââââââââââââââââââââââââââ -->
 <script>
 (function() {
-  var slug = window.location.pathname.replace(/^\/, '').split('/')[0];
+  var slug = window.location.pathname.replace(/^\//, '').split('/')[0];
   var isRegistro = !slug || slug === '' || slug === 'registro' || slug === 'index.html';
   window.__APP_SLUG = slug;
   window.__IS_REGISTRO = isRegistro;
@@ -1084,7 +1084,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   window.confirmDelete    = confirmDelete;
   window.copyLink         = copyLink;
 })();
-</r\"ript>
+</script>
 
 
 <!-- ââââââââââââââââââââââââââââââââââââââââââ
