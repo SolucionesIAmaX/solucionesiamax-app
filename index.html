@@ -111,7 +111,8 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   .btn-danger:hover { background: rgba(224,90,74,0.08); border-color: var(--error); }
   .btn-sm { padding: 8px 16px; font-size: 12px; }
 
-  .nav-actions { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .nav-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .nav-actions .btn { width: auto; }
 
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 20px; font-size: 13px; z-index: 999; opacity: 0; transition: opacity 0.2s; pointer-events: none; max-width: 90vw; width: max-content; text-align: center; }
   .toast.show { opacity: 1; }
@@ -214,7 +215,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   #app-barberia .btn-maps { background: var(--surface); color: var(--text-muted); border: 1.5px solid var(--border); }
   #app-barberia .btn-maps:hover { border-color: var(--gold); color: var(--gold); }
   #app-barberia .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; padding: 14px 20px; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); z-index: 50; }
-  #app-barberia .sticky-cta-inner { max-width: 640px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  #app-barberia .sticky-cta-inner { max-width: 640px; margin: 0; display: flex; align-items: center; justify-content: flex-start; gap: 16px; }
   #app-barberia .sticky-cta-info { font-size: 13px; color: var(--text-muted); }
   #app-barberia .sticky-cta-info strong { color: var(--text); display: block; font-size: 14px; }
   #app-barberia .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
@@ -1017,7 +1018,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       if (bloqueos.length > 0) {
         updateLoadingText('Guardando bloqueos especiales...');
         await sb.from('special_dates').insert(
-          bloqueos.map(b => ({ business_id: biz.id, staff_id: staffRow?.id||null, date: b.fecha, is_open: false, label: b.motivo+' · '+b.inicio+'–'+b.fin }))
+          bloqueos.map(b => ({ business_id: biz.id, staff_id: staffRow?.id||null, date: b.fecha, is_open: false, open_time: b.inicio+':00', close_time: b.fin+':00', label: b.motivo+' · '+b.inicio+'–'+b.fin }))
         );
       }
 
@@ -1291,14 +1292,13 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     const toMin = t => { const [hh,mm] = t.slice(0,5).split(':').map(Number); return hh*60+mm; };
     const { data: citas } = await sb.from('appointments').select('start_time,end_time').eq('business_id', bizData.id).eq('appointment_date', selectedFecha).eq('status','confirmed');
     const { data: bloqueosDia } = await sb.from('blocked_slots').select('start_time,end_time').eq('business_id', bizData.id).eq('is_active', true).or(`day_of_week.is.null,day_of_week.eq.${dow}`);
-    const { data: fechaEspecial } = await sb.from('special_dates').select('is_open').eq('business_id', bizData.id).eq('date', selectedFecha).maybeSingle();
+    const { data: fechasEspeciales } = await sb.from('special_dates').select('open_time,close_time').eq('business_id', bizData.id).eq('date', selectedFecha);
     const ocupados = [
       ...(citas||[]).map(c => ({ start: toMin(c.start_time), end: toMin(c.end_time) })),
-      ...(bloqueosDia||[]).map(b => ({ start: toMin(b.start_time), end: toMin(b.end_time) }))
+      ...(bloqueosDia||[]).map(b => ({ start: toMin(b.start_time), end: toMin(b.end_time) })),
+      ...(fechasEspeciales||[]).filter(f => f.open_time && f.close_time).map(f => ({ start: toMin(f.open_time), end: toMin(f.close_time) }))
     ];
-    const diaBloqueadoCompleto = fechaEspecial && fechaEspecial.is_open === false;
     const estaOcupado = (slotStart) => {
-      if (diaBloqueadoCompleto) return true;
       const slotEnd = slotStart + duracion;
       return ocupados.some(o => slotStart < o.end && slotEnd > o.start);
     };
