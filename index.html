@@ -165,7 +165,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 </style>
 
 <style>
-  /* ââ BARBERIA APP ââ */
+  /* ── BARBERIA APP ── */
   :root {
     --gold: #E0AC4A; --bg: #0A0A0A; --surface: #141414; --surface2: #1E1E1E;
     --border: #2A2A2A; --text: #F8F8F8; --text-muted: #888; --text-dim: #555;
@@ -274,23 +274,23 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 </head>
 <body>
 
-<!-- ââââââââââââââââââââââââââââââââââââââââââ
+<!-- ══════════════════════════════════════════
      APP ONBOARDING
-ââââââââââââââââââââââââââââââââââââââââââ -->
+══════════════════════════════════════════ -->
 <div id="app-onboarding">
 
 <div class="loading-overlay" id="loadingOverlay">
   <div class="spinner"></div>
-  <div class="loading-text" id="loadingText">Creando tu barberÃ­a...</div>
+  <div class="loading-text" id="loadingText">Creando tu barbería...</div>
 </div>
 
 <div class="modal-bg" id="deleteModal">
   <div class="modal">
-    <h3>Â¿Eliminar esta barberÃ­a?</h3>
-    <p>Se borrarÃ¡n todos los datos: servicios, horarios y citas. Esta acciÃ³n no se puede deshacer.</p>
+    <h3>¿Eliminar esta barbería?</h3>
+    <p>Se borrarán todos los datos: servicios, horarios y citas. Esta acción no se puede deshacer.</p>
     <div class="modal-actions">
       <button class="btn btn-secondary btn-sm" onclick="closeDeleteModal()">Cancelar</button>
-      <button class="btn btn-danger btn-sm" onclick="confirmDelete()">SÃ­, eliminar todo</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmDelete()">Sí, eliminar todo</button>
     </div>
   </div>
 </div>
@@ -301,10 +301,10 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   <div class="logo">Soluciones IAmax</div>
   <nav class="steps-nav" id="stepsNav">
     <div class="step-item active" data-step="1"><div class="step-num">1</div><div class="step-label"><strong>Tu cuenta</strong><span>Acceso y perfil</span></div></div>
-    <div class="step-item" data-step="2"><div class="step-num">2</div><div class="step-label"><strong>Tu barberÃ­a</strong><span>Nombre e imagen</span></div></div>
+    <div class="step-item" data-step="2"><div class="step-num">2</div><div class="step-label"><strong>Tu barbería</strong><span>Nombre e imagen</span></div></div>
     <div class="step-item" data-step="3"><div class="step-num">3</div><div class="step-label"><strong>Servicios</strong><span>Lo que ofreces</span></div></div>
-    <div class="step-item" data-step="4"><div class="step-num">4</div><div class="step-label"><strong>Horarios</strong><span>DÃ­as y horas</span></div></div>
-    <div class="step-item" data-step="5"><div class="step-num">â</div><div class="step-label"><strong>Listo</strong><span>Tu link y WhatsApp</span></div></div>
+    <div class="step-item" data-step="4"><div class="step-num">4</div><div class="step-label"><strong>Horarios</strong><span>Días y horas</span></div></div>
+    <div class="step-item" data-step="5"><div class="step-num">✓</div><div class="step-label"><strong>Listo</strong><span>Tu link y WhatsApp</span></div></div>
   </nav>
   <div class="sidebar-footer">Tus datos se guardan de forma segura.<br>Puedes editar todo desde tu panel.</div>
 </aside>
@@ -320,73 +320,73 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     <div class="step-view active" id="step1">
       <div class="step-eyebrow">Paso 1 de 4</div>
       <h1 class="step-title">Crea tu cuenta</h1>
-      <p class="step-desc">En menos de 5 minutos tu barberÃ­a estarÃ¡ lista para recibir reservas.</p>
+      <p class="step-desc">En menos de 5 minutos tu barbería estará lista para recibir reservas.</p>
       <div class="form-group">
         <label>Tu foto de perfil</label>
         <div class="upload-zone" id="barberPhotoZone" onclick="document.getElementById('barberPhotoInput').click()">
           <input type="file" id="barberPhotoInput" accept="image/*" onchange="previewBarberPhoto(this)" style="display:none">
           <img class="upload-preview" id="barberPhotoPreview" src="" alt="Foto">
-          <div class="upload-icon">ð§âð</div>
+          <div class="upload-icon">🧑‍💈</div>
           <div class="upload-text">Toca para subir tu foto</div>
-          <div class="upload-hint">JPG, PNG o WEBP Â· MÃ¡ximo 5MB Â· MÃ­nimo 100Ã100px</div>
+          <div class="upload-hint">JPG, PNG o WEBP · Máximo 5MB · Mínimo 100×100px</div>
         </div>
       </div>
       <div class="form-row">
         <div class="form-group"><label>Nombre <span style="color:var(--error)">*</span></label><input type="text" id="firstName" placeholder="Luis"></div>
-        <div class="form-group"><label>Apellido</label><input type="text" id="lastName" placeholder="RondÃ³n"></div>
+        <div class="form-group"><label>Apellido</label><input type="text" id="lastName" placeholder="Rondón"></div>
       </div>
       <div class="form-group">
-        <label>Correo electrÃ³nico <span style="color:var(--error)">*</span></label>
+        <label>Correo electrónico <span style="color:var(--error)">*</span></label>
         <input type="email" id="email" placeholder="tu@correo.com">
-        <div style="font-size:11px;color:var(--text-dim);margin-top:6px">ð§ Usaremos este correo para recuperar tu cuenta.</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:6px">📧 Usaremos este correo para recuperar tu cuenta.</div>
       </div>
       <div class="form-group">
         <label>WhatsApp <span style="color:var(--error)">*</span></label>
         <input type="tel" id="phone" placeholder="573001234567">
-        <div style="font-size:11px;color:var(--text-dim);margin-top:6px">ð² AquÃ­ recibirÃ¡s las notificaciones de cada cita reservada.</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:6px">📲 Aquí recibirás las notificaciones de cada cita reservada.</div>
       </div>
-      <div class="form-group"><label>ContraseÃ±a <span style="color:var(--error)">*</span></label><input type="password" id="password" placeholder="MÃ­nimo 8 caracteres"></div>
+      <div class="form-group"><label>Contraseña <span style="color:var(--error)">*</span></label><input type="password" id="password" placeholder="Mínimo 8 caracteres"></div>
       <div style="font-size:11px;color:var(--text-dim);margin-top:20px"><span style="color:var(--error)">*</span> Campos obligatorios</div>
       <div class="nav-actions">
         <span></span>
-        <button class="btn btn-primary" onclick="validarPaso1()">Continuar â</button>
+        <button class="btn btn-primary" onclick="validarPaso1()">Continuar →</button>
       </div>
     </div>
 
     <!-- PASO 2 -->
     <div class="step-view" id="step2">
       <div class="step-eyebrow">Paso 2 de 4</div>
-      <h1 class="step-title">Tu barberÃ­a</h1>
-      <p class="step-desc">Esta info aparece en tu pÃ¡gina pÃºblica donde los clientes reservan.</p>
+      <h1 class="step-title">Tu barbería</h1>
+      <p class="step-desc">Esta info aparece en tu página pública donde los clientes reservan.</p>
       <div class="form-group">
         <label>Logo o imagen del negocio</label>
         <div class="upload-zone" id="logoZone" onclick="document.getElementById('logoInput').click()">
           <input type="file" id="logoInput" accept="image/*" onchange="previewLogo(this)" style="display:none">
           <img class="upload-preview" id="logoPreview" src="" alt="Logo">
-          <div class="upload-icon">ð¸</div>
+          <div class="upload-icon">📸</div>
           <div class="upload-text">Toca para subir tu logo o foto</div>
-          <div class="upload-hint">JPG, PNG o WEBP Â· MÃ¡ximo 5MB Â· MÃ­nimo 100Ã100px</div>
+          <div class="upload-hint">JPG, PNG o WEBP · Máximo 5MB · Mínimo 100×100px</div>
         </div>
       </div>
       <div class="form-group">
-        <label>Nombre de la barberÃ­a</label>
+        <label>Nombre de la barbería</label>
         <input type="text" id="bizName" placeholder="Ej: The Favorite Barber" oninput="autoSlug()">
       </div>
       <div class="form-group">
-        <label>Tu link se generarÃ¡ asÃ­:</label>
+        <label>Tu link se generará así:</label>
         <div class="slug-preview" id="slugPreview">solucionesiamax-app.netlify.app/tu-barberia</div>
-        <div class="slug-label">Se crea automÃ¡ticamente desde el nombre.</div>
+        <div class="slug-label">Se crea automáticamente desde el nombre.</div>
       </div>
-      <div class="form-group"><label>Eslogan corto</label><input type="text" id="bizSlogan" placeholder="Ej: Cortes de precisiÃ³n, estilo premium"></div>
-      <div class="form-group"><label>DescripciÃ³n (opcional)</label><textarea id="bizDesc" placeholder="CuÃ©ntale a tus clientes quÃ© hace especial a tu barberÃ­a..."></textarea></div>
+      <div class="form-group"><label>Eslogan corto</label><input type="text" id="bizSlogan" placeholder="Ej: Cortes de precisión, estilo premium"></div>
+      <div class="form-group"><label>Descripción (opcional)</label><textarea id="bizDesc" placeholder="Cuéntale a tus clientes qué hace especial a tu barbería..."></textarea></div>
       <div class="form-group">
-        <label>UbicaciÃ³n â Link de Google Maps</label>
-        <input type="text" id="bizCity" placeholder="Pega aquÃ­ el link de Google Maps">
-        <div style="font-size:11px;color:var(--text-dim);margin-top:6px;line-height:1.6">ð En Google Maps â toca <strong style="color:var(--text-muted)">Compartir</strong> â <strong style="color:var(--text-muted)">Copiar enlace</strong> â pÃ©galo aquÃ­.</div>
+        <label>Ubicación — Link de Google Maps</label>
+        <input type="text" id="bizCity" placeholder="Pega aquí el link de Google Maps">
+        <div style="font-size:11px;color:var(--text-dim);margin-top:6px;line-height:1.6">📍 En Google Maps → toca <strong style="color:var(--text-muted)">Compartir</strong> → <strong style="color:var(--text-muted)">Copiar enlace</strong> → pégalo aquí.</div>
       </div>
       <div class="nav-actions">
-        <button class="btn btn-secondary btn-sm" onclick="goTo(1)">â AtrÃ¡s</button>
-        <button class="btn btn-primary" onclick="validarPaso2()">Continuar â</button>
+        <button class="btn btn-secondary btn-sm" onclick="goTo(1)">← Atrás</button>
+        <button class="btn btn-primary" onclick="validarPaso2()">Continuar →</button>
       </div>
     </div>
 
@@ -394,12 +394,12 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     <div class="step-view" id="step3">
       <div class="step-eyebrow">Paso 3 de 4</div>
       <h1 class="step-title">Servicios</h1>
-      <p class="step-desc">Define quÃ© ofreces, cuÃ¡nto tiempo toma y cuÃ¡nto cuesta.</p>
+      <p class="step-desc">Define qué ofreces, cuánto tiempo toma y cuánto cuesta.</p>
       <div class="card-list" id="serviceList"></div>
       <div class="add-form" id="addServiceForm">
-        <div class="form-group"><label>Nombre del servicio</label><input type="text" id="newSvcName" placeholder="Ej: Corte clÃ¡sico"></div>
+        <div class="form-group"><label>Nombre del servicio</label><input type="text" id="newSvcName" placeholder="Ej: Corte clásico"></div>
         <div class="form-row">
-          <div class="form-group" style="margin-bottom:0"><label>DuraciÃ³n</label>
+          <div class="form-group" style="margin-bottom:0"><label>Duración</label>
             <select id="newSvcDuration">
               <option value="30">30 min</option>
               <option value="45" selected>45 min</option>
@@ -415,9 +415,9 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
           <div class="upload-zone upload-zone-sm" id="svcPhotoZone" onclick="document.getElementById('svcPhotoInput').click()">
             <input type="file" id="svcPhotoInput" accept="image/*" onchange="previewSvcPhoto(this)" style="display:none">
             <img class="upload-preview upload-preview-sq" id="svcPhotoPreview" src="" alt="Foto servicio">
-            <div class="upload-icon" style="font-size:20px">âï¸</div>
+            <div class="upload-icon" style="font-size:20px">✂️</div>
             <div class="upload-text" style="font-size:12px">Foto del corte o resultado</div>
-            <div class="upload-hint">JPG, PNG Â· MÃ¡ximo 5MB</div>
+            <div class="upload-hint">JPG, PNG · Máximo 5MB</div>
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:14px">
@@ -427,8 +427,8 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       </div>
       <button class="btn btn-ghost" style="margin-top:12px" onclick="toggleForm('addServiceForm',true)">+ Agregar servicio</button>
       <div class="nav-actions">
-        <button class="btn btn-secondary btn-sm" onclick="goTo(2)">â AtrÃ¡s</button>
-        <button class="btn btn-primary" onclick="validarPaso3()">Continuar â</button>
+        <button class="btn btn-secondary btn-sm" onclick="goTo(2)">← Atrás</button>
+        <button class="btn btn-primary" onclick="validarPaso3()">Continuar →</button>
       </div>
     </div>
 
@@ -436,21 +436,21 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     <div class="step-view" id="step4">
       <div class="step-eyebrow">Paso 4 de 4</div>
       <h1 class="step-title">Horarios</h1>
-      <p class="step-desc">Configura tus dÃ­as, horario de atenciÃ³n y bloqueos.</p>
+      <p class="step-desc">Configura tus días, horario de atención y bloqueos.</p>
       <div class="form-group">
-        <label>DÃ­as de atenciÃ³n</label>
+        <label>Días de atención</label>
         <div class="days-grid" id="daysGrid">
           <button class="day-btn selected" data-day="1">Lunes</button>
           <button class="day-btn selected" data-day="2">Martes</button>
-          <button class="day-btn" data-day="3">MiÃ©rcoles</button>
+          <button class="day-btn" data-day="3">Miércoles</button>
           <button class="day-btn selected" data-day="4">Jueves</button>
           <button class="day-btn selected" data-day="5">Viernes</button>
-          <button class="day-btn selected" data-day="6">SÃ¡bado</button>
+          <button class="day-btn selected" data-day="6">Sábado</button>
           <button class="day-btn" data-day="0">Domingo</button>
         </div>
       </div>
       <div class="form-group">
-        <label>Horario de atenciÃ³n</label>
+        <label>Horario de atención</label>
         <div class="time-row">
           <input type="text" id="openTime" value="09:00" placeholder="09:00">
           <div class="time-sep">hasta</div>
@@ -458,11 +458,11 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
         </div>
       </div>
       <div class="form-group">
-        <label>â° Tiempo de alimentaciÃ³n</label>
-        <div style="font-size:12px;color:var(--text-dim);margin-bottom:10px">Este horario se bloquea todos los dÃ­as automÃ¡ticamente.</div>
+        <label>⏰ Tiempo de alimentación</label>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:10px">Este horario se bloquea todos los días automáticamente.</div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
           <input type="checkbox" id="alimentacionCheck" onchange="toggleAlimentacion()" style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer">
-          <label for="alimentacionCheck" style="margin:0;cursor:pointer;font-size:13px;color:var(--text-muted)">Activar bloqueo de alimentaciÃ³n</label>
+          <label for="alimentacionCheck" style="margin:0;cursor:pointer;font-size:13px;color:var(--text-muted)">Activar bloqueo de alimentación</label>
         </div>
         <div id="alimentacionHorario" style="display:none">
           <div class="time-row">
@@ -473,19 +473,19 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
         </div>
       </div>
       <div class="form-group">
-        <label>ð Bloqueos especiales</label>
-        <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px">Bloquea un dÃ­a completo, medio dÃ­a o un rango de horas.</div>
+        <label>🔒 Bloqueos especiales</label>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px">Bloquea un día completo, medio día o un rango de horas.</div>
         <div id="bloqueosList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-          <button class="btn btn-secondary btn-sm" onclick="bloqueoRapido('dia')">ð Bloquear dÃ­a completo</button>
-          <button class="btn btn-secondary btn-sm" onclick="bloqueoRapido('manana')">ð Bloquear maÃ±ana</button>
-          <button class="btn btn-secondary btn-sm" onclick="bloqueoRapido('tarde')">ð Bloquear tarde</button>
-          <button class="btn btn-secondary btn-sm" onclick="toggleForm('addBloqueoForm', true)">â± Bloquear horas especÃ­ficas</button>
+          <button class="btn btn-secondary btn-sm" onclick="bloqueoRapido('dia')">📅 Bloquear día completo</button>
+          <button class="btn btn-secondary btn-sm" onclick="bloqueoRapido('manana')">🌅 Bloquear mañana</button>
+          <button class="btn btn-secondary btn-sm" onclick="bloqueoRapido('tarde')">🌆 Bloquear tarde</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleForm('addBloqueoForm', true)">⏱ Bloquear horas específicas</button>
         </div>
         <div class="add-form" id="addBloqueoForm">
           <div class="form-row">
             <div class="form-group" style="margin-bottom:0"><label>Fecha</label><input type="date" id="bloqueoFecha"></div>
-            <div class="form-group" style="margin-bottom:0"><label>Motivo (opcional)</label><input type="text" id="bloqueoMotivo" placeholder="Ej: Cita mÃ©dica"></div>
+            <div class="form-group" style="margin-bottom:0"><label>Motivo (opcional)</label><input type="text" id="bloqueoMotivo" placeholder="Ej: Cita médica"></div>
           </div>
           <div class="time-row" style="margin-top:14px">
             <input type="text" id="bloqueoInicio" placeholder="10:00">
@@ -503,16 +503,16 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
         </div>
       </div>
       <div class="nav-actions">
-        <button class="btn btn-secondary btn-sm" onclick="goTo(3)">â AtrÃ¡s</button>
-        <button class="btn btn-primary" id="createBtn" onclick="createBarberia()">Crear mi barberÃ­a â</button>
+        <button class="btn btn-secondary btn-sm" onclick="goTo(3)">← Atrás</button>
+        <button class="btn btn-primary" id="createBtn" onclick="createBarberia()">Crear mi barbería →</button>
       </div>
     </div>
 
-    <!-- PASO 5: Ãxito -->
+    <!-- PASO 5: Éxito -->
     <div class="step-view" id="step5">
       <div class="success-screen">
-        <div class="success-icon">â</div>
-        <h1 class="step-title" style="margin-bottom:8px">Â¡Tu barberÃ­a estÃ¡ lista!</h1>
+        <div class="success-icon">✓</div>
+        <h1 class="step-title" style="margin-bottom:8px">¡Tu barbería está lista!</h1>
         <p class="step-desc" id="successDesc" style="margin-bottom:0">Ya puedes recibir reservas online.</p>
         <div class="link-box">
           <span id="finalLink"></span>
@@ -522,17 +522,17 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Conectar mi WhatsApp
         </a>
-        <p style="font-size:12px;color:var(--text-dim);margin-top:6px">Al abrir WhatsApp, envÃ­a el mensaje que aparece para activar las confirmaciones automÃ¡ticas.</p>
+        <p style="font-size:12px;color:var(--text-dim);margin-top:6px">Al abrir WhatsApp, envía el mensaje que aparece para activar las confirmaciones automáticas.</p>
         <div class="next-steps">
-          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">Â¿QuÃ© sigue?</p>
-          <div class="next-step-item"><span style="color:var(--gold)">â</span><span>Comparte tu link con clientes por WhatsApp o Instagram</span></div>
-          <div class="next-step-item"><span style="color:var(--gold)">â</span><span>Entra a tu panel para configurar excepciones de horario</span></div>
-          <div class="next-step-item"><span style="color:var(--gold)">â</span><span>Conecta Google Calendar para recordatorios automÃ¡ticos</span></div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">¿Qué sigue?</p>
+          <div class="next-step-item"><span style="color:var(--gold)">→</span><span>Comparte tu link con clientes por WhatsApp o Instagram</span></div>
+          <div class="next-step-item"><span style="color:var(--gold)">→</span><span>Entra a tu panel para configurar excepciones de horario</span></div>
+          <div class="next-step-item"><span style="color:var(--gold)">→</span><span>Conecta Google Calendar para recordatorios automáticos</span></div>
         </div>
-        <button class="btn btn-primary" style="margin-top:24px;width:100%;justify-content:center">Ir a mi panel â</button>
+        <button class="btn btn-primary" style="margin-top:24px;width:100%;justify-content:center">Ir a mi panel →</button>
         <div class="delete-section">
-          <p>Â¿Esta fue una prueba? Puedes eliminar esta barberÃ­a y todos sus datos.</p>
-          <button class="btn btn-danger btn-sm" onclick="openDeleteModal()">ð Eliminar esta barberÃ­a</button>
+          <p>¿Esta fue una prueba? Puedes eliminar esta barbería y todos sus datos.</p>
+          <button class="btn btn-danger btn-sm" onclick="openDeleteModal()">🗑 Eliminar esta barbería</button>
         </div>
       </div>
     </div>
@@ -542,17 +542,17 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 </div><!-- /app-onboarding -->
 
 
-<!-- ââââââââââââââââââââââââââââââââââââââââââ
-     APP BARBERIA (pÃ¡gina pÃºblica)
-ââââââââââââââââââââââââââââââââââââââââââ -->
+<!-- ══════════════════════════════════════════
+     APP BARBERIA (página pública)
+══════════════════════════════════════════ -->
 <div id="app-barberia">
   <div id="pageLoading" class="page-loading">
     <div class="spinner"></div>
-    <div style="font-size:13px;color:var(--text-muted)">Cargando barberÃ­a...</div>
+    <div style="font-size:13px;color:var(--text-muted)">Cargando barbería...</div>
   </div>
   <div id="notFound" class="not-found" style="display:none">
-    <div style="font-size:48px">âï¸</div>
-    <h1>BarberÃ­a no encontrada</h1>
+    <div style="font-size:48px">✂️</div>
+    <h1>Barbería no encontrada</h1>
     <p>El link que seguiste no existe o fue eliminado.</p>
   </div>
   <div id="mainPage" style="display:none">
@@ -561,12 +561,12 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       <img id="heroBgImg" src="" alt="" class="hero-img" style="display:none">
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <div class="hero-logo" id="heroLogo">âï¸</div>
+        <div class="hero-logo" id="heroLogo">✂️</div>
         <h1 class="hero-name" id="heroName">Cargando...</h1>
         <p class="hero-slogan" id="heroSlogan"></p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="abrirReserva()">Reservar cita</button>
-          <a id="mapsBtn" href="#" target="_blank" class="btn btn-maps" style="display:none">ð CÃ³mo llegar</a>
+          <a id="mapsBtn" href="#" target="_blank" class="btn btn-maps" style="display:none">📍 Cómo llegar</a>
         </div>
       </div>
     </div>
@@ -574,7 +574,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       <div class="section">
         <div class="section-title">Tu barbero</div>
         <div class="barber-card">
-          <div class="barber-avatar" id="barberAvatar">ð</div>
+          <div class="barber-avatar" id="barberAvatar">💈</div>
           <div class="barber-info"><strong id="barberName">-</strong><span id="barberContact">-</span></div>
         </div>
       </div>
@@ -594,7 +594,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
           <strong id="ctaServicio">Elige un servicio</strong>
           <span id="ctaPrecio">y reserva tu cita</span>
         </div>
-        <button class="btn btn-primary" onclick="abrirReserva()">Reservar â</button>
+        <button class="btn btn-primary" onclick="abrirReserva()">Reservar →</button>
       </div>
     </div>
   </div>
@@ -611,30 +611,30 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       </div>
       <!-- R1: Fecha -->
       <div class="reserva-view active" id="r1">
-        <div class="modal-title">Â¿QuÃ© dÃ­a?</div>
+        <div class="modal-title">¿Qué día?</div>
         <div class="modal-subtitle" id="r1Subtitle">Elige la fecha de tu cita</div>
         <div class="resumen-box" id="resumenServicio" style="display:none">
           <span>Servicio</span><strong id="resumenNombre">-</strong>
         </div>
         <div class="cal-header">
-          <button class="cal-nav" onclick="cambiarMes(-1)">â¹</button>
+          <button class="cal-nav" onclick="cambiarMes(-1)">‹</button>
           <h3 id="calTitle"></h3>
-          <button class="cal-nav" onclick="cambiarMes(1)">âº</button>
+          <button class="cal-nav" onclick="cambiarMes(1)">›</button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="nav-actions" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between">
           <button class="btn btn-secondary btn-sm" onclick="cerrarReserva()">Cancelar</button>
-          <button class="btn btn-primary" id="btnR1" onclick="avanzarR1()">Continuar â</button>
+          <button class="btn btn-primary" id="btnR1" onclick="avanzarR1()">Continuar →</button>
         </div>
       </div>
       <!-- R2: Hora -->
       <div class="reserva-view" id="r2">
-        <div class="modal-title">Â¿A quÃ© hora?</div>
+        <div class="modal-title">¿A qué hora?</div>
         <div class="modal-subtitle" id="r2Subtitle">Elige el horario disponible</div>
         <div class="slots-grid" id="slotsGrid"></div>
         <div class="nav-actions" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between">
-          <button class="btn btn-secondary btn-sm" onclick="irR(1)">â AtrÃ¡s</button>
-          <button class="btn btn-primary" id="btnR2" onclick="avanzarR2()">Continuar â</button>
+          <button class="btn btn-secondary btn-sm" onclick="irR(1)">← Atrás</button>
+          <button class="btn btn-primary" id="btnR2" onclick="avanzarR2()">Continuar →</button>
         </div>
       </div>
       <!-- R3: Datos cliente -->
@@ -645,27 +645,27 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
         <div class="form-group"><label>WhatsApp *</label><input type="tel" id="clientPhone" placeholder="573001234567"></div>
         <div class="form-group"><label>Correo (opcional)</label><input type="email" id="clientEmail" placeholder="tu@correo.com"></div>
         <div class="nav-actions" style="margin-top:8px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between">
-          <button class="btn btn-secondary btn-sm" onclick="irR(2)">â AtrÃ¡s</button>
-          <button class="btn btn-primary" onclick="irR(4)">Confirmar â</button>
+          <button class="btn btn-secondary btn-sm" onclick="irR(2)">← Atrás</button>
+          <button class="btn btn-primary" onclick="irR(4)">Confirmar →</button>
         </div>
       </div>
-      <!-- R4: ConfirmaciÃ³n -->
+      <!-- R4: Confirmación -->
       <div class="reserva-view" id="r4">
         <div class="modal-title">Confirma tu cita</div>
         <div class="modal-subtitle">Revisa los detalles antes de reservar</div>
         <div class="confirm-box" id="confirmBox"></div>
         <button class="btn btn-primary" style="width:100%;justify-content:center" id="btnConfirmar" onclick="confirmarCita()">Reservar cita</button>
-        <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:8px" onclick="irR(3)">â Editar datos</button>
+        <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:8px" onclick="irR(3)">← Editar datos</button>
       </div>
-      <!-- R5: Ãxito -->
+      <!-- R5: Éxito -->
       <div class="reserva-view" id="r5">
         <div class="success-screen">
-          <div class="success-icon">â</div>
-          <h2 style="font-size:20px;font-weight:700;margin-bottom:8px">Â¡Cita reservada!</h2>
+          <div class="success-icon">✓</div>
+          <h2 style="font-size:20px;font-weight:700;margin-bottom:8px">¡Cita reservada!</h2>
           <p style="font-size:14px;color:var(--text-muted);margin-bottom:0;line-height:1.6" id="successMsg"></p>
           <a id="waConfirm" href="#" target="_blank" class="whatsapp-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Enviar confirmaciÃ³n por WhatsApp
+            Enviar confirmación por WhatsApp
           </a>
           <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:10px" onclick="cerrarReserva()">Cerrar</button>
         </div>
@@ -677,9 +677,9 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 </div><!-- /app-barberia -->
 
 
-<!-- ââââââââââââââââââââââââââââââââââââââââââ
+<!-- ══════════════════════════════════════════
      ROUTER
-ââââââââââââââââââââââââââââââââââââââââââ -->
+══════════════════════════════════════════ -->
 <script>
 (function() {
   var slug = window.location.pathname.replace(/^\//, '').split('/')[0];
@@ -688,7 +688,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   window.__IS_REGISTRO = isRegistro;
   if (isRegistro) {
     document.getElementById('app-onboarding').style.cssText = 'display:flex';
-    document.title = 'Crea tu barberÃ­a â Soluciones IAmax';
+    document.title = 'Crea tu barbería — Soluciones IAmax';
   } else {
     document.getElementById('app-barberia').style.cssText = 'display:block';
   }
@@ -696,19 +696,19 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 </script>
 
 
-<!-- ââââââââââââââââââââââââââââââââââââââââââ
+<!-- ══════════════════════════════════════════
      ONBOARDING SCRIPT
-ââââââââââââââââââââââââââââââââââââââââââ -->
+══════════════════════════════════════════ -->
 <script>
 (function() {
   if (!window.__IS_REGISTRO) return;
 
-  // ââ SUPABASE ââ
+  // ── SUPABASE ──
   const SUPABASE_URL = 'https://wfgtdfvizioozzjubtm.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndmZ2t0ZGZ2aXppb296emp1YnRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MTI2MDEsImV4cCI6MjEwOTQ4ODYwMX0.4d5pFIJIRNm8R-NXTgwxRJ2ARLFJv76yOBOmV-CD6ok';
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // ââ ESTADO ââ
+  // ── ESTADO ──
   let currentStep = 1;
   const totalSteps = 4;
   const services = [];
@@ -720,9 +720,9 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   let svcPhotoBase64 = null;
   let generatedSlug = '';
 
-  const stepLabels = ['Tu cuenta','Tu barberÃ­a','Servicios','Horarios','Listo'];
+  const stepLabels = ['Tu cuenta','Tu barbería','Servicios','Horarios','Listo'];
 
-  // ââ HELPERS ââ
+  // ── HELPERS ──
   function showToast(msg, type) {
     const t = document.getElementById('toastOnboarding');
     t.textContent = msg;
@@ -743,13 +743,13 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 
   function procesarImagen(file, onSuccess, onError) {
     const validos = ['image/jpeg','image/jpg','image/png','image/webp'];
-    if (!validos.includes(file.type)) { onError('Solo se aceptan imÃ¡genes JPG, PNG o WEBP'); return; }
-    if (file.size > 5*1024*1024) { onError('La imagen no puede pesar mÃ¡s de 5MB'); return; }
+    if (!validos.includes(file.type)) { onError('Solo se aceptan imágenes JPG, PNG o WEBP'); return; }
+    if (file.size > 5*1024*1024) { onError('La imagen no puede pesar más de 5MB'); return; }
     const r = new FileReader();
     r.onload = e => {
       const img = new Image();
       img.onload = () => {
-        if (img.width < 100 || img.height < 100) { onError('La imagen es muy pequeÃ±a'); return; }
+        if (img.width < 100 || img.height < 100) { onError('La imagen es muy pequeña'); return; }
         const MAX = 800;
         let w = img.width, h = img.height;
         if (w > MAX || h > MAX) { const ratio = Math.min(MAX/w, MAX/h); w = Math.round(w*ratio); h = Math.round(h*ratio); }
@@ -763,7 +763,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     r.readAsDataURL(file);
   }
 
-  // ââ NAVEGACIÃN ââ
+  // ── NAVEGACIÓN ──
   function goTo(n) {
     document.getElementById('step' + currentStep).classList.remove('active');
     document.getElementById('step' + n).classList.add('active');
@@ -777,29 +777,29 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     const pct = ((currentStep-1)/totalSteps)*100;
     document.getElementById('progressFill').style.width = pct + '%';
     const idx = Math.min(currentStep-1, stepLabels.length-1);
-    document.getElementById('mobileLabel').textContent = 'Paso ' + Math.min(currentStep,totalSteps) + ' de ' + totalSteps + ' â ' + stepLabels[idx];
+    document.getElementById('mobileLabel').textContent = 'Paso ' + Math.min(currentStep,totalSteps) + ' de ' + totalSteps + ' — ' + stepLabels[idx];
     window.scrollTo(0,0);
   }
 
-  // ââ VALIDACIONES ââ
+  // ── VALIDACIONES ──
   function validarPaso1() {
     const firstName = document.getElementById('firstName').value.trim();
     const email     = document.getElementById('email').value.trim();
     const phone     = document.getElementById('phone').value.trim();
     const password  = document.getElementById('password').value.trim();
     if (!firstName) { showToast('Escribe tu nombre','error'); return; }
-    if (!email) { showToast('Escribe tu correo electrÃ³nico','error'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('El correo no tiene un formato vÃ¡lido','error'); return; }
-    if (!phone) { showToast('Escribe tu nÃºmero de WhatsApp','error'); return; }
-    if (phone.replace(/\D/g,'').length < 10) { showToast('El WhatsApp debe tener mÃ­nimo 10 dÃ­gitos','error'); return; }
-    if (!password) { showToast('Escribe una contraseÃ±a','error'); return; }
-    if (password.length < 8) { showToast('La contraseÃ±a debe tener mÃ­nimo 8 caracteres','error'); return; }
+    if (!email) { showToast('Escribe tu correo electrónico','error'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('El correo no tiene un formato válido','error'); return; }
+    if (!phone) { showToast('Escribe tu número de WhatsApp','error'); return; }
+    if (phone.replace(/\D/g,'').length < 10) { showToast('El WhatsApp debe tener mínimo 10 dígitos','error'); return; }
+    if (!password) { showToast('Escribe una contraseña','error'); return; }
+    if (password.length < 8) { showToast('La contraseña debe tener mínimo 8 caracteres','error'); return; }
     goTo(2);
   }
 
   function validarPaso2() {
     const bizName = document.getElementById('bizName').value.trim();
-    if (!bizName) { showToast('Escribe el nombre de tu barberÃ­a','error'); return; }
+    if (!bizName) { showToast('Escribe el nombre de tu barbería','error'); return; }
     if (!generatedSlug) autoSlug();
     goTo(3);
   }
@@ -809,7 +809,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     goTo(4);
   }
 
-  // ââ IMÃGENES ââ
+  // ── IMÁGENES ──
   function previewBarberPhoto(input) {
     if (!input.files[0]) return;
     procesarImagen(input.files[0],
@@ -834,7 +834,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     );
   }
 
-  // ââ SLUG ââ
+  // ── SLUG ──
   function autoSlug() {
     const name = document.getElementById('bizName').value;
     generatedSlug = name.toLowerCase()
@@ -846,7 +846,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       : 'solucionesiamax-app.netlify.app/tu-barberia';
   }
 
-  // ââ DÃAS ââ
+  // ── DÍAS ──
   document.getElementById('daysGrid').addEventListener('click', e => {
     const btn = e.target.closest('.day-btn');
     if (!btn) return;
@@ -864,7 +864,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       document.getElementById('alimentacionCheck').checked ? 'block' : 'none';
   }
 
-  // ââ SERVICIOS ââ
+  // ── SERVICIOS ──
   function addService() {
     const name     = document.getElementById('newSvcName').value.trim();
     const duration = parseInt(document.getElementById('newSvcDuration').value);
@@ -888,16 +888,16 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       <div class="card-item">
         ${s.photo
           ? `<img src="${s.photo}" style="width:44px;height:44px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0;border:1px solid var(--border)">`
-          : `<div style="width:44px;height:44px;border-radius:var(--radius-sm);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">âï¸</div>`}
+          : `<div style="width:44px;height:44px;border-radius:var(--radius-sm);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">✂️</div>`}
         <div class="card-info">
           <strong>${s.name}</strong>
-          <span>${s.duration} min${s.price ? ' Â· $'+Number(s.price).toLocaleString('es-CO') : ''}</span>
+          <span>${s.duration} min${s.price ? ' · $'+Number(s.price).toLocaleString('es-CO') : ''}</span>
         </div>
-        <button class="card-remove" onclick="removeService(${i})">Ã</button>
+        <button class="card-remove" onclick="removeService(${i})">×</button>
       </div>`).join('');
   }
 
-  // ââ BLOQUEOS ââ
+  // ── BLOQUEOS ──
   function bloqueoRapido(tipo) {
     const hoy = new Date().toISOString().split('T')[0];
     const openH  = document.getElementById('openTime').value  || '09:00';
@@ -908,10 +908,10 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     const midMins   = oh*60+om+Math.floor(totalMins/2);
     const midH = String(Math.floor(midMins/60)).padStart(2,'0')+':'+String(midMins%60).padStart(2,'0');
     let inicio, fin, label;
-    if (tipo==='dia')    { inicio=openH;  fin=closeH; label='DÃ­a completo'; }
-    if (tipo==='manana') { inicio=openH;  fin=midH;   label='MaÃ±ana'; }
+    if (tipo==='dia')    { inicio=openH;  fin=closeH; label='Día completo'; }
+    if (tipo==='manana') { inicio=openH;  fin=midH;   label='Mañana'; }
     if (tipo==='tarde')  { inicio=midH;   fin=closeH; label='Tarde'; }
-    const fecha = prompt('Â¿Para quÃ© fecha? (YYYY-MM-DD)', hoy);
+    const fecha = prompt('¿Para qué fecha? (YYYY-MM-DD)', hoy);
     if (!fecha) return;
     bloqueos.push({ fecha, inicio, fin, motivo: label, recurrente: false });
     renderBloqueos();
@@ -941,24 +941,24 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       <div class="bloqueo-card">
         <div class="bloqueo-info">
           <strong>${b.motivo}</strong>
-          <span>${b.fecha} Â· ${b.inicio} â ${b.fin}</span>
+          <span>${b.fecha} · ${b.inicio} – ${b.fin}</span>
         </div>
         ${b.recurrente ? '<span class="bloqueo-tag">Recurrente</span>' : ''}
-        <button class="card-remove" onclick="eliminarBloqueo(${i})">Ã</button>
+        <button class="card-remove" onclick="eliminarBloqueo(${i})">×</button>
       </div>`).join('');
   }
 
-  // ââ CREAR BARBERÃA ââ
+  // ── CREAR BARBERÍA ──
   async function createBarberia() {
     const bizName   = document.getElementById('bizName').value.trim();
     const firstName = document.getElementById('firstName').value.trim();
     const email     = document.getElementById('email').value.trim();
     const phone     = document.getElementById('phone').value.trim();
     if (!firstName) { showToast('Falta tu nombre (paso 1)','error'); return; }
-    if (!bizName)   { showToast('Falta el nombre de la barberÃ­a (paso 2)','error'); return; }
-    if (!generatedSlug) { showToast('Escribe el nombre de tu barberÃ­a para generar tu link','error'); return; }
+    if (!bizName)   { showToast('Falta el nombre de la barbería (paso 2)','error'); return; }
+    if (!generatedSlug) { showToast('Escribe el nombre de tu barbería para generar tu link','error'); return; }
 
-    showLoading('Creando tu barberÃ­a...');
+    showLoading('Creando tu barbería...');
     try {
       const lastName = document.getElementById('lastName').value.trim();
       const { data: biz, error: bizErr } = await sb.from('businesses').insert({
@@ -975,7 +975,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       }).select().single();
 
       if (bizErr) {
-        if (bizErr.code === '23505') { showToast('Ese nombre ya estÃ¡ en uso, prueba con otro','error'); hideLoading(); return; }
+        if (bizErr.code === '23505') { showToast('Ese nombre ya está en uso, prueba con otro','error'); hideLoading(); return; }
         throw bizErr;
       }
       createdBusinessId = biz.id;
@@ -1008,16 +1008,16 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       );
 
       if (document.getElementById('alimentacionCheck').checked) {
-        updateLoadingText('Guardando bloqueo de alimentaciÃ³n...');
+        updateLoadingText('Guardando bloqueo de alimentación...');
         const aInicio = document.getElementById('alimentacionInicio').value || '12:00';
         const aFin    = document.getElementById('alimentacionFin').value    || '13:00';
-        await sb.from('blocked_slots').insert({ business_id: biz.id, staff_id: staffRow?.id||null, start_time: aInicio+':00', end_time: aFin+':00', reason: 'AlimentaciÃ³n', is_active: true });
+        await sb.from('blocked_slots').insert({ business_id: biz.id, staff_id: staffRow?.id||null, start_time: aInicio+':00', end_time: aFin+':00', reason: 'Alimentación', is_active: true });
       }
 
       if (bloqueos.length > 0) {
         updateLoadingText('Guardando bloqueos especiales...');
         await sb.from('special_dates').insert(
-          bloqueos.map(b => ({ business_id: biz.id, staff_id: staffRow?.id||null, date: b.fecha, is_open: false, label: b.motivo+' Â· '+b.inicio+'â'+b.fin }))
+          bloqueos.map(b => ({ business_id: biz.id, staff_id: staffRow?.id||null, date: b.fecha, is_open: false, label: b.motivo+' · '+b.inicio+'–'+b.fin }))
         );
       }
 
@@ -1025,31 +1025,31 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       const finalLink = 'solucionesiamax-app.netlify.app/'+generatedSlug;
       document.getElementById('finalLink').textContent = finalLink;
       document.getElementById('successDesc').textContent = bizName+' ya puede recibir reservas online.';
-      const msg = encodeURIComponent('Â¡Hola! Acabo de crear mi barberÃ­a "'+bizName+'" en https://'+finalLink+'. Quiero activar las confirmaciones automÃ¡ticas de citas por WhatsApp.');
+      const msg = encodeURIComponent('¡Hola! Acabo de crear mi barbería "'+bizName+'" en https://'+finalLink+'. Quiero activar las confirmaciones automáticas de citas por WhatsApp.');
       document.getElementById('whatsappBtn').href = 'https://wa.me/'+phone+'?text='+msg;
       goTo(5);
-      showToast('Â¡BarberÃ­a creada con Ã©xito!','success');
+      showToast('¡Barbería creada con éxito!','success');
 
     } catch(err) {
       hideLoading();
       console.error(err);
-      showToast((err&&(err.message||err.error_description))||'Error al crear la barberÃ­a.','error');
+      showToast((err&&(err.message||err.error_description))||'Error al crear la barbería.','error');
     }
   }
 
-  // ââ ELIMINAR ââ
+  // ── ELIMINAR ──
   function openDeleteModal()  { document.getElementById('deleteModal').classList.add('show'); }
   function closeDeleteModal() { document.getElementById('deleteModal').classList.remove('show'); }
   async function confirmDelete() {
-    if (!createdBusinessId) { showToast('No hay barberÃ­a creada','error'); closeDeleteModal(); return; }
+    if (!createdBusinessId) { showToast('No hay barbería creada','error'); closeDeleteModal(); return; }
     closeDeleteModal();
-    showLoading('Eliminando barberÃ­a...');
+    showLoading('Eliminando barbería...');
     try {
       const { error } = await sb.from('businesses').delete().eq('id', createdBusinessId);
       if (error) throw error;
       hideLoading();
       createdBusinessId = null;
-      showToast('BarberÃ­a eliminada correctamente','success');
+      showToast('Barbería eliminada correctamente','success');
       setTimeout(() => location.reload(), 1500);
     } catch(err) { hideLoading(); showToast('Error al eliminar.','error'); }
   }
@@ -1057,12 +1057,12 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   function copyLink() {
     navigator.clipboard.writeText('https://'+document.getElementById('finalLink').textContent).then(() => {
       const btn = document.querySelector('.copy-btn');
-      btn.textContent = 'Â¡Copiado!';
+      btn.textContent = '¡Copiado!';
       setTimeout(() => btn.textContent = 'Copiar', 2000);
     });
   }
 
-  // ââ EXPONER AL SCOPE GLOBAL ââ
+  // ── EXPONER AL SCOPE GLOBAL ──
   window.validarPaso1     = validarPaso1;
   window.validarPaso2     = validarPaso2;
   window.validarPaso3     = validarPaso3;
@@ -1087,14 +1087,14 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 </script>
 
 
-<!-- ââââââââââââââââââââââââââââââââââââââââââ
-     BARBERÃA PÃBLICA SCRIPT
-ââââââââââââââââââââââââââââââââââââââââââ -->
+<!-- ══════════════════════════════════════════
+     BARBERÍA PÚBLICA SCRIPT
+══════════════════════════════════════════ -->
 <script>
 (function() {
   if (window.__IS_REGISTRO) return;
 
-  // ââ SUPABASE (URL CORREGIDA) ââ
+  // ── SUPABASE (URL CORREGIDA) ──
   const SUPABASE_URL = 'https://wfgktdfvizioozzjubtm.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndmZ2t0ZGZ2aXppb296emp1YnRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MTI2MDEsImV4cCI6MjEwOTQ4ODYwMX0.4d5pFIJIRNm8R-NXTgwxRJ2ARLFJv76yOBOmV-CD6ok';
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -1111,7 +1111,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     setTimeout(() => t.classList.remove('show'), 3000);
   }
 
-  // ââ CARGAR DATOS ââ
+  // ── CARGAR DATOS ──
   async function cargarBarberia() {
     const slug = window.__APP_SLUG;
     if (!slug) { mostrarNotFound(); return; }
@@ -1135,7 +1135,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   }
 
   function renderPagina() {
-    document.title = bizData.name + ' â Reserva tu cita';
+    document.title = bizData.name + ' — Reserva tu cita';
     if (bizData.logo_url) {
       document.getElementById('heroLogo').innerHTML = `<img src="${bizData.logo_url}" alt="${bizData.name}">`;
       const heroBg = document.getElementById('heroBgImg');
@@ -1155,7 +1155,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
         avatarEl.textContent = staffData.full_name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
       }
       document.getElementById('barberName').textContent    = staffData.full_name;
-      document.getElementById('barberContact').textContent = staffData.whatsapp_number ? 'ð² '+staffData.whatsapp_number : 'Barbero';
+      document.getElementById('barberContact').textContent = staffData.whatsapp_number ? '💲 '+staffData.whatsapp_number : 'Barbero';
     }
     if (bizData.description) {
       document.getElementById('descSection').style.display = 'block';
@@ -1164,11 +1164,11 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     document.getElementById('servicesList').innerHTML = serviciosData.map(s => `
       <div class="service-card" id="svc_${s.id}" onclick="seleccionarServicio('${s.id}')">
         <div class="service-img" style="${s.image_url?'':'width:70px'}">
-          ${s.image_url ? `<img src="${s.image_url}" alt="${s.name}">` : 'âï¸'}
+          ${s.image_url ? `<img src="${s.image_url}" alt="${s.name}">` : '✂️'}
         </div>
         <div class="service-body">
           <div class="service-name">${s.name}</div>
-          <div class="service-meta"><span>â± ${s.duration_minutes} min</span></div>
+          <div class="service-meta"><span>⏱ ${s.duration_minutes} min</span></div>
           ${s.price ? `<div class="service-price">$${Number(s.price).toLocaleString('es-CO')}</div>` : ''}
         </div>
         <div class="service-check" id="check_${s.id}"></div>
@@ -1177,7 +1177,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     document.getElementById('mainPage').style.display = 'block';
   }
 
-  // ââ SELECCIONAR SERVICIO ââ
+  // ── SELECCIONAR SERVICIO ──
   function seleccionarServicio(id) {
     serviciosData.forEach(s => {
       document.getElementById('svc_'+s.id).classList.remove('selected');
@@ -1185,13 +1185,13 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     });
     selectedServicio = serviciosData.find(s => s.id === id);
     document.getElementById('svc_'+id).classList.add('selected');
-    document.getElementById('check_'+id).textContent = 'â';
+    document.getElementById('check_'+id).textContent = '✓';
     document.getElementById('ctaServicio').textContent = selectedServicio.name;
     const precio = selectedServicio.price ? '$'+Number(selectedServicio.price).toLocaleString('es-CO') : selectedServicio.duration_minutes+' min';
-    document.getElementById('ctaPrecio').textContent = precio+' Â· '+selectedServicio.duration_minutes+' min';
+    document.getElementById('ctaPrecio').textContent = precio+' · '+selectedServicio.duration_minutes+' min';
   }
 
-  // ââ RESERVA ââ
+  // ── RESERVA ──
   function abrirReserva() {
     if (!selectedServicio && serviciosData.length > 0) seleccionarServicio(serviciosData[0].id);
     const hoy = new Date();
@@ -1200,7 +1200,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     if (selectedServicio) {
       document.getElementById('resumenServicio').style.display = 'flex';
       document.getElementById('resumenNombre').textContent = selectedServicio.name;
-      document.getElementById('r1Subtitle').textContent = selectedServicio.duration_minutes+' min Â· '+(selectedServicio.price ? '$'+Number(selectedServicio.price).toLocaleString('es-CO') : '');
+      document.getElementById('r1Subtitle').textContent = selectedServicio.duration_minutes+' min · '+(selectedServicio.price ? '$'+Number(selectedServicio.price).toLocaleString('es-CO') : '');
     }
     irR(1);
     document.getElementById('modalReserva').classList.add('show');
@@ -1223,7 +1223,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     if (n === 4) renderConfirmacion();
   }
 
-  // ââ NAVEGACIÃN RESERVA CON VALIDACIÃN ââ
+  // ── NAVEGACIÓN RESERVA CON VALIDACIÓN ──
   function avanzarR1() {
     if (!selectedFecha) { showToast('Selecciona una fecha','error'); return; }
     irR(2);
@@ -1233,8 +1233,8 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     irR(3);
   }
 
-  // ââ CALENDARIO ââ
-  const DIAS  = ['Dom','Lun','Mar','MiÃ©','Jue','Vie','SÃ¡b'];
+  // ── CALENDARIO ──
+  const DIAS  = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
   function cambiarMes(dir) {
@@ -1270,12 +1270,12 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     selectedFecha = fecha; selectedSlot = null; renderCalendario();
   }
 
-  // ââ SLOTS ââ
+  // ── SLOTS ──
   async function renderSlots() {
     if (!selectedFecha) { document.getElementById('slotsGrid').innerHTML = '<p style="color:var(--text-dim);font-size:13px">Selecciona una fecha primero</p>'; return; }
     const dow     = new Date(selectedFecha+'T12:00:00').getDay();
     const horario = horariosData.find(h => h.day_of_week === dow);
-    if (!horario || !horario.is_open) { document.getElementById('slotsGrid').innerHTML = '<p style="color:var(--text-dim);font-size:13px">Este dÃ­a no hay atenciÃ³n</p>'; return; }
+    if (!horario || !horario.is_open) { document.getElementById('slotsGrid').innerHTML = '<p style="color:var(--text-dim);font-size:13px">Este día no hay atención</p>'; return; }
     const slots = [];
     const [oh,om] = horario.open_time.split(':').map(Number);
     const [ch,cm] = horario.close_time.split(':').map(Number);
@@ -1293,18 +1293,18 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     document.getElementById('slotsGrid').innerHTML = slots.map(s => `
       <div class="slot${tomados.has(s)?' taken':''}${selectedSlot===s?' selected':''}"
         ${!tomados.has(s) ? `onclick="seleccionarSlot('${s}')"` : ''}>${s}</div>`).join('');
-    document.getElementById('r2Subtitle').textContent = selectedFecha+' â Elige tu hora';
+    document.getElementById('r2Subtitle').textContent = selectedFecha+' — Elige tu hora';
   }
 
   function seleccionarSlot(slot) { selectedSlot = slot; renderSlots(); }
 
-  // ââ CONFIRMACIÃN ââ
+  // ── CONFIRMACIÓN ──
   function renderConfirmacion() {
     const nombre   = document.getElementById('clientName').value;
     const telefono = document.getElementById('clientPhone').value;
     document.getElementById('confirmBox').innerHTML = `
       <div class="confirm-row"><span>Servicio</span><strong>${selectedServicio?.name||'-'}</strong></div>
-      <div class="confirm-row"><span>DuraciÃ³n</span><strong>${selectedServicio?.duration_minutes||'-'} min</strong></div>
+      <div class="confirm-row"><span>Duración</span><strong>${selectedServicio?.duration_minutes||'-'} min</strong></div>
       ${selectedServicio?.price ? `<div class="confirm-row"><span>Precio</span><strong>$${Number(selectedServicio.price).toLocaleString('es-CO')}</strong></div>` : ''}
       <div class="confirm-row"><span>Fecha</span><strong>${selectedFecha||'-'}</strong></div>
       <div class="confirm-row"><span>Hora</span><strong>${selectedSlot||'-'}</strong></div>
@@ -1313,7 +1313,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       <div class="confirm-row"><span>Barbero</span><strong>${staffData?.full_name||'-'}</strong></div>`;
   }
 
-  // ââ CONFIRMAR CITA ââ
+  // ── CONFIRMAR CITA ──
   async function confirmarCita() {
     const nombre   = document.getElementById('clientName').value.trim();
     const telefono = document.getElementById('clientPhone').value.trim();
@@ -1336,11 +1336,11 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       });
       if (error) throw error;
       const msgBarbero = encodeURIComponent(
-        `âï¸ Nueva cita confirmada:\nð¤ Cliente: ${nombre}\nð± WhatsApp: ${telefono}\nð Servicio: ${selectedServicio.name}\nð Fecha: ${selectedFecha}\nâ° Hora: ${selectedSlot}\nâ± DuraciÃ³n: ${duracion} min`
+        `✂️ Nueva cita confirmada:\n👤 Cliente: ${nombre}\n📱 WhatsApp: ${telefono}\n💈 Servicio: ${selectedServicio.name}\n📅 Fecha: ${selectedFecha}\n⏰ Hora: ${selectedSlot}\n⏱ Duración: ${duracion} min`
       );
       const waNum = staffData?.whatsapp_number || bizData.whatsapp_number || '';
       document.getElementById('waConfirm').href = `https://wa.me/${waNum}?text=${msgBarbero}`;
-      document.getElementById('successMsg').textContent = `Tu cita el ${selectedFecha} a las ${selectedSlot} con ${staffData?.full_name||bizData.name} estÃ¡ confirmada.`;
+      document.getElementById('successMsg').textContent = `Tu cita el ${selectedFecha} a las ${selectedSlot} con ${staffData?.full_name||bizData.name} está confirmada.`;
       irR(5);
     } catch(err) {
       console.error(err);
@@ -1349,7 +1349,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     }
   }
 
-  // ââ EXPONER AL SCOPE GLOBAL ââ
+  // ── EXPONER AL SCOPE GLOBAL ──
   window.abrirReserva      = abrirReserva;
   window.cerrarReserva     = cerrarReserva;
   window.irR               = irR;
@@ -1361,7 +1361,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   window.seleccionarServicio = seleccionarServicio;
   window.confirmarCita     = confirmarCita;
 
-  // ââ CERRAR MODAL AL TOCAR FONDO ââ
+  // ── CERRAR MODAL AL TOCAR FONDO ──
   document.getElementById('modalReserva').addEventListener('click', e => {
     if (e.target === document.getElementById('modalReserva')) cerrarReserva();
   });
