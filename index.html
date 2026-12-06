@@ -637,6 +637,45 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 </main>
 </div><!-- /app-onboarding -->
 
+<!-- ══════════════════════════════════════════
+     APP ADMIN (panel oculto del dueño de la plataforma)
+══════════════════════════════════════════ -->
+<div id="app-admin" style="display:none;min-height:100dvh;padding:32px 20px;max-width:680px;margin:0 auto">
+  <div class="toast" id="toastAdmin"></div>
+
+  <div id="adminLoginView">
+    <h1 class="step-title">Panel de administración</h1>
+    <p class="step-desc">Acceso restringido.</p>
+    <div class="form-group">
+      <label>Correo</label>
+      <input type="email" id="adminEmail" placeholder="tu@correo.com">
+    </div>
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" id="adminPassword" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" id="adminLoginBtn" style="width:100%;justify-content:center" onclick="adminLogin()">Entrar →</button>
+  </div>
+
+  <div id="adminListView" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h1 class="step-title" style="margin:0">Barberías registradas</h1>
+      <button class="btn btn-secondary btn-sm" onclick="adminLogout()">Cerrar sesión</button>
+    </div>
+    <div id="adminBizList"></div>
+  </div>
+
+  <div class="modal-bg" id="adminDeleteModal">
+    <div class="modal">
+      <h3>¿Eliminar esta barbería?</h3>
+      <p>Se borrarán todos sus datos: servicios, horarios, staff y citas. Esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary btn-sm" onclick="adminCerrarModalEliminar()">Cancelar</button>
+        <button class="btn btn-danger btn-sm" onclick="adminConfirmarEliminar()">Sí, eliminar todo</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ══════════════════════════════════════════
      APP BARBERIA (página pública)
@@ -780,9 +819,13 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 (function() {
   var slug = window.location.pathname.replace(/^\//, '').split('/')[0];
   var isRegistro = !slug || slug === '' || slug === 'registro' || slug === 'index.html';
+  var isAdmin = slug === 'admin';
   window.__APP_SLUG = slug;
   window.__IS_REGISTRO = isRegistro;
-  if (isRegistro) {
+  if (isAdmin) {
+    document.getElementById('app-admin').style.cssText = 'display:block';
+    document.title = 'Panel de administración';
+  } else if (isRegistro) {
     document.getElementById('app-onboarding').style.cssText = 'display:flex';
     document.title = 'Crea tu barbería — Soluciones IAmax';
   } else {
@@ -790,6 +833,127 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   }
 })();
 </script>
+
+<!-- ADMIN SCRIPT -->
+<script>
+(function() {
+  const SUPABASE_URL = 'https://wfgktdfvizioozzjubtm.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndmZ2t0ZGZ2aXppb296emp1YnRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MTI2MDEsImV4cCI6MjEwOTQ4ODYwMX0.4d5pFIJIRNm8R-NXTgwxRJ2ARLFJv76yOBOmV-CD6ok';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  if (window.__APP_SLUG !== 'admin') return;
+
+  let pendingDeleteId = null;
+
+  function showToastAdmin(msg, type) {
+    const t = document.getElementById('toastAdmin');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type||'');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function decodeJWT(token) {
+    try {
+      const payload = token.split('.')[1];
+      const json = decodeURIComponent(atob(payload.replace(/-/g,'+').replace(/_/g,'/')).split('').map(c =>
+        '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+      ).join(''));
+      return JSON.parse(json);
+    } catch(e) { return null; }
+  }
+
+  async function adminLogin() {
+    const email = document.getElementById('adminEmail').value.trim();
+    const pass  = document.getElementById('adminPassword').value;
+    if (!email || !pass) { showToastAdmin('Completa correo y contraseña','error'); return; }
+    const btn = document.getElementById('adminLoginBtn');
+    btn.disabled = true; btn.textContent = 'Entrando...';
+    try {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+      if (error) throw error;
+      const claims = decodeJWT(data.session.access_token);
+      const esAdmin = claims && claims.app_metadata && claims.app_metadata.is_platform_admin === true;
+      if (!esAdmin) {
+        await sb.auth.signOut();
+        showToastAdmin('Esta cuenta no tiene permisos de administrador','error');
+        return;
+      }
+      document.getElementById('adminLoginView').style.display = 'none';
+      document.getElementById('adminListView').style.display = 'block';
+      await adminCargarLista();
+    } catch (err) {
+      showToastAdmin(err.message || 'No se pudo iniciar sesión','error');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Entrar →';
+    }
+  }
+
+  async function adminCargarLista() {
+    const { data: negocios, error } = await sb.from('businesses')
+      .select('id,name,slug,owner_name,owner_phone,owner_email,is_active,created_at')
+      .order('created_at', { ascending: false });
+    if (error) { showToastAdmin(error.message,'error'); return; }
+    const cont = document.getElementById('adminBizList');
+    if (!negocios || negocios.length === 0) {
+      cont.innerHTML = '<p style="color:var(--text-dim)">Aún no hay barberías registradas.</p>';
+      return;
+    }
+    cont.innerHTML = negocios.map(b => `
+      <div style="border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:600">${b.name} ${b.is_active ? '<span style="color:var(--success,#4ac74a);font-size:12px">● activa</span>' : '<span style="color:var(--error);font-size:12px">● apagada</span>'}</div>
+          <div style="font-size:13px;color:var(--text-dim)">/${b.slug} · ${b.owner_name||''} · ${b.owner_phone||''} · ${b.owner_email||''}</div>
+          <div style="font-size:12px;color:var(--text-dim)">Creada: ${new Date(b.created_at).toLocaleDateString('es-CO')}</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="adminToggleActivo('${b.id}', ${!b.is_active})">${b.is_active ? 'Apagar' : 'Encender'}</button>
+          <button class="btn btn-danger btn-sm" onclick="adminEliminarClick('${b.id}')">Eliminar</button>
+        </div>
+      </div>`).join('');
+  }
+
+  async function adminToggleActivo(id, nuevoEstado) {
+    const { error } = await sb.from('businesses').update({ is_active: nuevoEstado }).eq('id', id);
+    if (error) { showToastAdmin(error.message,'error'); return; }
+    showToastAdmin(nuevoEstado ? 'Barbería encendida' : 'Barbería apagada','success');
+    adminCargarLista();
+  }
+
+  function adminEliminarClick(id) {
+    pendingDeleteId = id;
+    document.getElementById('adminDeleteModal').classList.add('show');
+  }
+  function adminCerrarModalEliminar() {
+    pendingDeleteId = null;
+    document.getElementById('adminDeleteModal').classList.remove('show');
+  }
+  async function adminConfirmarEliminar() {
+    if (!pendingDeleteId) return;
+    const { error } = await sb.from('businesses').delete().eq('id', pendingDeleteId);
+    document.getElementById('adminDeleteModal').classList.remove('show');
+    if (error) { showToastAdmin(error.message,'error'); return; }
+    showToastAdmin('Barbería eliminada','success');
+    pendingDeleteId = null;
+    adminCargarLista();
+  }
+
+  async function adminLogout() {
+    await sb.auth.signOut();
+    document.getElementById('adminListView').style.display = 'none';
+    document.getElementById('adminLoginView').style.display = 'block';
+    document.getElementById('adminEmail').value = '';
+    document.getElementById('adminPassword').value = '';
+  }
+
+  window.adminLogin = adminLogin;
+  window.adminToggleActivo = adminToggleActivo;
+  window.adminEliminarClick = adminEliminarClick;
+  window.adminCerrarModalEliminar = adminCerrarModalEliminar;
+  window.adminConfirmarEliminar = adminConfirmarEliminar;
+  window.adminLogout = adminLogout;
+})();
+</script>
+
 
 
 <!-- ══════════════════════════════════════════
