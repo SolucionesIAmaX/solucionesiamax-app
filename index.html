@@ -345,6 +345,19 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       </div>
     </div>
 
+    <!-- NUEVA CONTRASEÑA (link de recuperacion) -->
+    <div class="step-view" id="stepReset">
+      <h1 class="step-title">Crea tu nueva contraseña</h1>
+      <p class="step-desc">Escribe la contraseña que quieres usar de ahora en adelante.</p>
+      <div class="form-group">
+        <label>Nueva contraseña</label>
+        <input type="password" id="resetPassword" placeholder="Mínimo 8 caracteres">
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-primary" id="resetBtn" onclick="guardarNuevaPassword()">Guardar contraseña →</button>
+      </div>
+    </div>
+
     <!-- PASO 1 -->
     <div class="step-view" id="step1">
       <div class="step-eyebrow">Paso 1 de 4</div>
@@ -1282,7 +1295,42 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     mostrarPantalla('stepLanding');
   }
 
+  async function guardarNuevaPassword() {
+    const pass = document.getElementById('resetPassword').value;
+    if (!pass || pass.length < 8) { showToast('Mínimo 8 caracteres','error'); return; }
+    const btn = document.getElementById('resetBtn');
+    btn.disabled = true; btn.textContent = 'Guardando...';
+    try {
+      const { data, error } = await sb.auth.updateUser({ password: pass });
+      if (error) throw error;
+      const { data: biz } = await sb.from('businesses').select('*').eq('owner_user_id', data.user.id).maybeSingle();
+      if (biz) {
+        await cargarPanel(biz);
+        mostrarPantalla('stepPanel');
+        showToast('Contraseña guardada. ¡Bienvenido!','success');
+      } else {
+        showToast('Contraseña guardada, pero no encontramos una barbería ligada a esta cuenta','error');
+        mostrarPantalla('stepLanding');
+      }
+    } catch (err) {
+      showToast(err.message || 'No se pudo guardar la contraseña','error');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Guardar contraseña →';
+    }
+  }
+
+  sb.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      ['stepLanding','stepLogin','step1','stepPanel'].forEach(s => {
+        const el = document.getElementById(s);
+        if (el) el.classList.remove('active');
+      });
+      document.getElementById('stepReset').classList.add('active');
+    }
+  });
+
   window.empezarRegistro      = empezarRegistro;
+  window.guardarNuevaPassword = guardarNuevaPassword;
   window.mostrarPantalla      = mostrarPantalla;
   window.hacerLogin           = hacerLogin;
   window.panelAgregarServicio = panelAgregarServicio;
