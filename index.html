@@ -612,6 +612,22 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
         </div>
       </div>
 
+      <div class="form-group">
+        <label>Datos de tu negocio</label>
+        <input type="text" id="panelBizNombre" placeholder="Nombre de la barbería" style="margin-bottom:8px">
+        <input type="text" id="panelBizSlogan" placeholder="Eslogan (opcional)" style="margin-bottom:8px">
+        <textarea id="panelBizDesc" placeholder="Descripción (opcional)" style="margin-bottom:8px;width:100%"></textarea>
+        <input type="text" id="panelBizWhatsapp" placeholder="WhatsApp" style="margin-bottom:8px">
+        <input type="text" id="panelBizCiudad" placeholder="Ciudad / link de Maps (opcional)" style="margin-bottom:8px">
+        <button class="btn btn-secondary btn-sm" onclick="panelGuardarDatos()">Guardar datos del negocio</button>
+      </div>
+
+      <div class="form-group">
+        <label>Horario de atención</label>
+        <div id="panelHorariosList"></div>
+        <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="panelGuardarHorarios()">Guardar horarios</button>
+      </div>
+
       <div class="nav-actions">
         <button class="btn btn-secondary btn-sm" onclick="cerrarSesion()">Cerrar sesión</button>
       </div>
@@ -1225,6 +1241,11 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       document.getElementById('panelLogoPreview').src = biz.logo_url;
       document.getElementById('panelLogoPreview').style.display = 'block';
     }
+    document.getElementById('panelBizNombre').value = biz.name || '';
+    document.getElementById('panelBizSlogan').value = biz.slogan || '';
+    document.getElementById('panelBizDesc').value = biz.description || '';
+    document.getElementById('panelBizWhatsapp').value = biz.whatsapp_number || '';
+    document.getElementById('panelBizCiudad').value = biz.maps_url || '';
     const { data: staffRow } = await sb.from('staff').select('*').eq('business_id', biz.id).limit(1).maybeSingle();
     panelStaffId = staffRow ? staffRow.id : null;
     if (staffRow && staffRow.photo_url) {
@@ -1232,6 +1253,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       document.getElementById('panelFotoPreview').style.display = 'block';
     }
     await panelCargarServicios();
+    await panelCargarHorarios();
   }
 
   async function panelCargarServicios() {
@@ -1329,6 +1351,69 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     }
   });
 
+  async function panelGuardarDatos() {
+    const nombre = document.getElementById('panelBizNombre').value.trim();
+    if (!nombre) { showToast('El nombre no puede quedar vacío','error'); return; }
+    const payload = {
+      name: nombre,
+      slogan: document.getElementById('panelBizSlogan').value.trim() || null,
+      description: document.getElementById('panelBizDesc').value.trim() || null,
+      whatsapp_number: document.getElementById('panelBizWhatsapp').value.trim(),
+      maps_url: document.getElementById('panelBizCiudad').value.trim() || null
+    };
+    const { error } = await sb.from('businesses').update(payload).eq('id', panelBizId);
+    if (error) { showToast(error.message,'error'); return; }
+    document.getElementById('panelBizName').textContent = nombre;
+    showToast('Datos del negocio guardados','success');
+  }
+
+  const DIAS_SEMANA = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+  async function panelCargarHorarios() {
+    const { data: horas } = await sb.from('business_hours').select('*').eq('business_id', panelBizId).order('day_of_week');
+    const porDia = {};
+    (horas||[]).forEach(h => { porDia[h.day_of_week] = h; });
+    const cont = document.getElementById('panelHorariosList');
+    cont.innerHTML = DIAS_SEMANA.map((nombre, dow) => {
+      const h = porDia[dow];
+      const abierto = h ? h.is_open : false;
+      const abre = h ? (h.open_time||'').slice(0,5) : '09:00';
+      const cierra = h ? (h.close_time||'').slice(0,5) : '18:00';
+      return `
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <label style="display:flex;align-items:center;gap:6px;min-width:110px">
+            <input type="checkbox" id="panelDia${dow}Abierto" ${abierto ? 'checked' : ''} onchange="panelToggleDia(${dow})">
+            ${nombre}
+          </label>
+          <input type="time" id="panelDia${dow}Abre" value="${abre}" ${abierto ? '' : 'disabled'} style="width:110px">
+          <span>a</span>
+          <input type="time" id="panelDia${dow}Cierra" value="${cierra}" ${abierto ? '' : 'disabled'} style="width:110px">
+        </div>`;
+    }).join('');
+  }
+
+  function panelToggleDia(dow) {
+    const activo = document.getElementById('panelDia'+dow+'Abierto').checked;
+    document.getElementById('panelDia'+dow+'Abre').disabled = !activo;
+    document.getElementById('panelDia'+dow+'Cierra').disabled = !activo;
+  }
+
+  async function panelGuardarHorarios() {
+    const filas = DIAS_SEMANA.map((_, dow) => ({
+      business_id: panelBizId,
+      day_of_week: dow,
+      is_open: document.getElementById('panelDia'+dow+'Abierto').checked,
+      open_time: document.getElementById('panelDia'+dow+'Abre').value + ':00',
+      close_time: document.getElementById('panelDia'+dow+'Cierra').value + ':00'
+    }));
+    const { error: delErr } = await sb.from('business_hours').delete().eq('business_id', panelBizId);
+    if (delErr) { showToast(delErr.message,'error'); return; }
+    const { error } = await sb.from('business_hours').insert(filas);
+    if (error) { showToast(error.message,'error'); return; }
+    showToast('Horarios guardados','success');
+    panelCargarHorarios();
+  }
+
   window.empezarRegistro      = empezarRegistro;
   window.guardarNuevaPassword = guardarNuevaPassword;
   window.mostrarPantalla      = mostrarPantalla;
@@ -1337,6 +1422,10 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   window.panelEliminarServicio = panelEliminarServicio;
   window.panelCambiarFoto     = panelCambiarFoto;
   window.cerrarSesion         = cerrarSesion;
+  window.panelGuardarDatos    = panelGuardarDatos;
+  window.panelToggleDia       = panelToggleDia;
+  window.panelGuardarHorarios = panelGuardarHorarios;
+
 })();
 </script>
 
@@ -1372,6 +1461,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     try {
       const { data: biz, error } = await sb.from('businesses').select('*').eq('slug', slug).single();
       if (error || !biz) { mostrarNotFound(); return; }
+      if (biz.is_active === false) { mostrarNotFound(); return; }
       bizData = biz;
       const { data: staff } = await sb.from('staff').select('*').eq('business_id', biz.id).eq('is_active', true).single();
       staffData = staff;
