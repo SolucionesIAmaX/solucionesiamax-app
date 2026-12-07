@@ -890,7 +890,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
 
   async function adminCargarLista() {
     const { data: negocios, error } = await sb.from('businesses')
-      .select('id,name,slug,owner_name,owner_phone,owner_email,is_active,created_at')
+      .select('id,name,slug,owner_name,owner_phone,owner_email,is_active,created_at,next_payment_due,staff(count)')
       .order('created_at', { ascending: false });
     if (error) { showToastAdmin(error.message,'error'); return; }
     const cont = document.getElementById('adminBizList');
@@ -898,18 +898,36 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
       cont.innerHTML = '<p style="color:var(--text-dim)">Aún no hay barberías registradas.</p>';
       return;
     }
-    cont.innerHTML = negocios.map(b => `
-      <div style="border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <div style="font-weight:600">${b.name} ${b.is_active ? '<span style="color:var(--success,#4ac74a);font-size:12px">● activa</span>' : '<span style="color:var(--error);font-size:12px">● apagada</span>'}</div>
-          <div style="font-size:13px;color:var(--text-dim)">/${b.slug} · ${b.owner_name||''} · ${b.owner_phone||''} · ${b.owner_email||''}</div>
-          <div style="font-size:12px;color:var(--text-dim)">Creada: ${new Date(b.created_at).toLocaleDateString('es-CO')}</div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-secondary btn-sm" onclick="adminToggleActivo('${b.id}', ${!b.is_active})">${b.is_active ? 'Apagar' : 'Encender'}</button>
-          <button class="btn btn-danger btn-sm" onclick="adminEliminarClick('${b.id}')">Eliminar</button>
-        </div>
-      </div>`).join('');
+    cont.innerHTML = negocios.map(b => {
+      const numProf = (b.staff && b.staff[0]) ? b.staff[0].count : 0;
+      const inicio = new Date(b.created_at).toLocaleDateString('es-CO');
+      const vence = b.next_payment_due ? new Date(b.next_payment_due+'T12:00:00').toLocaleDateString('es-CO') : '—';
+      return `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px">
+          <div style="font-weight:700;font-size:16px">${b.name} ${b.is_active ? '<span style="color:#4ac74a;font-size:12px">● activa</span>' : '<span style="color:var(--error);font-size:12px">● apagada</span>'}</div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:2px">/${b.slug} · ${b.owner_name||''} · ${b.owner_phone||''} · ${b.owner_email||''}</div>
+          <div style="display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--text-dim);flex-wrap:wrap">
+            <div>📅 Inicio: <strong style="color:var(--text)">${inicio}</strong></div>
+            <div>💰 Próximo pago: <strong style="color:var(--text)">${vence}</strong></div>
+            <div>✂️ Profesionales: <strong style="color:var(--text)">${numProf}</strong></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <button class="btn btn-secondary btn-sm" onclick="adminExtenderPago('${b.id}')">Continuar (pagó)</button>
+            <button class="btn btn-secondary btn-sm" onclick="adminToggleActivo('${b.id}', ${!b.is_active})">${b.is_active ? 'Apagar' : 'Encender'}</button>
+            <button class="btn btn-danger btn-sm" onclick="adminEliminarClick('${b.id}')">Eliminar</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function adminExtenderPago(id) {
+    const nuevaFecha = new Date();
+    nuevaFecha.setMonth(nuevaFecha.getMonth() + 1);
+    const fechaStr = nuevaFecha.toISOString().slice(0,10);
+    const { error } = await sb.from('businesses').update({ next_payment_due: fechaStr, is_active: true }).eq('id', id);
+    if (error) { showToastAdmin(error.message,'error'); return; }
+    showToastAdmin('Pago registrado. Próximo vencimiento: ' + fechaStr,'success');
+    adminCargarLista();
   }
 
   async function adminToggleActivo(id, nuevoEstado) {
@@ -950,6 +968,7 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   window.adminEliminarClick = adminEliminarClick;
   window.adminCerrarModalEliminar = adminCerrarModalEliminar;
   window.adminConfirmarEliminar = adminConfirmarEliminar;
+  window.adminExtenderPago = adminExtenderPago;
   window.adminLogout = adminLogout;
 })();
 </script>
