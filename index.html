@@ -1249,7 +1249,20 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
         }
         throw authErr;
       }
-      const ownerUserId = authData.user ? authData.user.id : null;
+      let ownerUserId = authData.user ? authData.user.id : null;
+
+      // Si el correo ya tenia una cuenta (ej: una barberia anterior con ese mismo correo),
+      // signUp no entrega una sesion nueva por seguridad. Intentamos iniciar sesion con la
+      // misma contraseña que acaban de escribir.
+      if (!authData.session) {
+        const { data: signInData, error: signInErr } = await sb.auth.signInWithPassword({ email, password });
+        if (signInErr) {
+          showToast('Ya existe una cuenta con ese correo, pero la contraseña no coincide con la que escribiste. Usa "Iniciar sesión" o recupera tu contraseña.','error');
+          hideLoading();
+          return;
+        }
+        ownerUserId = signInData.user.id;
+      }
 
       updateLoadingText('Creando tu barbería...');
       const { data: biz, error: bizErr } = await sb.from('businesses').insert({
