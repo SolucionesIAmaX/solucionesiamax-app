@@ -628,6 +628,50 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
         <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="panelGuardarHorarios()">Guardar horarios</button>
       </div>
 
+      <div class="form-group">
+        <label>⏰ Tiempo de alimentación</label>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:10px">Este horario se bloquea todos los días automáticamente.</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <input type="checkbox" id="panelAlimentacionCheck" onchange="panelToggleAlimentacion()" style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer">
+          <label for="panelAlimentacionCheck" style="margin:0;cursor:pointer;font-size:13px;color:var(--text-muted)">Activar bloqueo de alimentación</label>
+        </div>
+        <div id="panelAlimentacionHorario" style="display:none">
+          <div class="time-row">
+            <input type="text" id="panelAlimentacionInicio" value="12:00" placeholder="12:00">
+            <div class="time-sep">hasta</div>
+            <input type="text" id="panelAlimentacionFin" value="13:00" placeholder="13:00">
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="panelGuardarAlimentacion()">Guardar bloqueo de alimentación</button>
+      </div>
+
+      <div class="form-group">
+        <label>🔒 Bloqueos especiales</label>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px">Bloquea un día completo, medio día o un rango de horas.</div>
+        <div id="panelBloqueosList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <button class="btn btn-secondary btn-sm" onclick="panelBloqueoRapido('dia')">📅 Bloquear día completo</button>
+          <button class="btn btn-secondary btn-sm" onclick="panelBloqueoRapido('manana')">🌅 Bloquear mañana</button>
+          <button class="btn btn-secondary btn-sm" onclick="panelBloqueoRapido('tarde')">🌆 Bloquear tarde</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleForm('panelAddBloqueoForm', true)">⏱ Bloquear horas específicas</button>
+        </div>
+        <div class="add-form" id="panelAddBloqueoForm">
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0"><label>Fecha</label><input type="date" id="panelBloqueoFecha"></div>
+            <div class="form-group" style="margin-bottom:0"><label>Motivo (opcional)</label><input type="text" id="panelBloqueoMotivo" placeholder="Ej: Cita médica"></div>
+          </div>
+          <div class="time-row" style="margin-top:14px">
+            <input type="text" id="panelBloqueoInicio" placeholder="10:00">
+            <div class="time-sep">hasta</div>
+            <input type="text" id="panelBloqueoFin" placeholder="12:00">
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn btn-primary btn-sm" onclick="panelAgregarBloqueo()">Agregar bloqueo</button>
+            <button class="btn btn-secondary btn-sm" onclick="toggleForm('panelAddBloqueoForm',false)">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
       <div class="nav-actions">
         <button class="btn btn-secondary btn-sm" onclick="cerrarSesion()">Cerrar sesión</button>
       </div>
@@ -1450,6 +1494,8 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     }
     await panelCargarServicios();
     await panelCargarHorarios();
+    await panelCargarAlimentacion();
+    await panelCargarBloqueos();
   }
 
   async function panelCargarServicios() {
@@ -1610,6 +1656,101 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
     panelCargarHorarios();
   }
 
+
+  async function panelCargarAlimentacion() {
+    const { data: bloqueo } = await sb.from('blocked_slots').select('*').eq('business_id', panelBizId).eq('reason','Alimentación').is('day_of_week', null).maybeSingle();
+    const check = document.getElementById('panelAlimentacionCheck');
+    if (bloqueo) {
+      check.checked = true;
+      document.getElementById('panelAlimentacionInicio').value = (bloqueo.start_time||'').slice(0,5) || '12:00';
+      document.getElementById('panelAlimentacionFin').value = (bloqueo.end_time||'').slice(0,5) || '13:00';
+    } else {
+      check.checked = false;
+    }
+    panelToggleAlimentacion();
+  }
+
+  function panelToggleAlimentacion() {
+    document.getElementById('panelAlimentacionHorario').style.display =
+      document.getElementById('panelAlimentacionCheck').checked ? 'block' : 'none';
+  }
+
+  async function panelGuardarAlimentacion() {
+    const activo = document.getElementById('panelAlimentacionCheck').checked;
+    await sb.from('blocked_slots').delete().eq('business_id', panelBizId).eq('reason','Alimentación').is('day_of_week', null);
+    if (activo) {
+      const inicio = document.getElementById('panelAlimentacionInicio').value.trim() || '12:00';
+      const fin = document.getElementById('panelAlimentacionFin').value.trim() || '13:00';
+      const { error } = await sb.from('blocked_slots').insert({ business_id: panelBizId, start_time: inicio+':00', end_time: fin+':00', reason: 'Alimentación', is_active: true });
+      if (error) { showToast(error.message,'error'); return; }
+    }
+    showToast('Bloqueo de alimentación guardado','success');
+  }
+
+  async function panelCargarBloqueos() {
+    const { data: fechas } = await sb.from('special_dates').select('*').eq('business_id', panelBizId).order('date');
+    const cont = document.getElementById('panelBloqueosList');
+    if (!fechas || fechas.length === 0) { cont.innerHTML = '<p style="color:var(--text-dim);font-size:13px">No tienes bloqueos especiales.</p>'; return; }
+    cont.innerHTML = fechas.map(b => `
+      <div class="bloqueo-card">
+        <div class="bloqueo-info">
+          <strong>${b.label || 'Bloqueo'}</strong>
+          <span>${b.date}${b.open_time ? ' · '+b.open_time.slice(0,5)+' – '+(b.close_time||'').slice(0,5) : ' · día completo'}</span>
+        </div>
+        <button class="card-remove" onclick="panelEliminarBloqueo('${b.id}')">×</button>
+      </div>`).join('');
+  }
+
+  function panelBloqueoRapido(tipo) {
+    const hoy = new Date().toISOString().split('T')[0];
+    const openH  = document.getElementById('panelDia1Abre') ? document.getElementById('panelDia1Abre').value : '09:00';
+    const closeH = document.getElementById('panelDia1Cierra') ? document.getElementById('panelDia1Cierra').value : '22:00';
+    const [oh,om] = openH.split(':').map(Number);
+    const [ch,cm] = closeH.split(':').map(Number);
+    const totalMins = (ch*60+cm)-(oh*60+om);
+    const midMins   = oh*60+om+Math.floor(totalMins/2);
+    const midH = String(Math.floor(midMins/60)).padStart(2,'0')+':'+String(midMins%60).padStart(2,'0');
+    let inicio, fin, label;
+    if (tipo==='dia')    { inicio=openH;  fin=closeH; label='Día completo'; }
+    if (tipo==='manana') { inicio=openH;  fin=midH;   label='Mañana'; }
+    if (tipo==='tarde')  { inicio=midH;   fin=closeH; label='Tarde'; }
+    const fecha = prompt('¿Para qué fecha? (YYYY-MM-DD)', hoy);
+    if (!fecha) return;
+    panelInsertarBloqueo(fecha, inicio, fin, label);
+  }
+
+  async function panelAgregarBloqueo() {
+    const fecha  = document.getElementById('panelBloqueoFecha').value;
+    const inicio = document.getElementById('panelBloqueoInicio').value.trim();
+    const fin    = document.getElementById('panelBloqueoFin').value.trim();
+    const motivo = document.getElementById('panelBloqueoMotivo').value.trim() || 'Bloqueo';
+    if (!fecha)  { showToast('Selecciona una fecha','error'); return; }
+    if (!inicio || !fin) { showToast('Escribe la hora de inicio y fin','error'); return; }
+    await panelInsertarBloqueo(fecha, inicio, fin, motivo);
+    document.getElementById('panelBloqueoFecha').value = '';
+    document.getElementById('panelBloqueoInicio').value = '';
+    document.getElementById('panelBloqueoFin').value = '';
+    document.getElementById('panelBloqueoMotivo').value = '';
+    toggleForm('panelAddBloqueoForm', false);
+  }
+
+  async function panelInsertarBloqueo(fecha, inicio, fin, motivo) {
+    const { error } = await sb.from('special_dates').insert({
+      business_id: panelBizId, date: fecha, is_open: false,
+      open_time: inicio+':00', close_time: fin+':00',
+      label: motivo+' · '+inicio+'–'+fin
+    });
+    if (error) { showToast(error.message,'error'); return; }
+    showToast('Bloqueo agregado','success');
+    panelCargarBloqueos();
+  }
+
+  async function panelEliminarBloqueo(id) {
+    const { error } = await sb.from('special_dates').delete().eq('id', id);
+    if (error) { showToast(error.message,'error'); return; }
+    showToast('Bloqueo eliminado','success');
+    panelCargarBloqueos();
+  }
   window.empezarRegistro      = empezarRegistro;
   window.guardarNuevaPassword = guardarNuevaPassword;
   window.mostrarPantalla      = mostrarPantalla;
@@ -1618,6 +1759,12 @@ body { font-family: 'DM Sans', sans-serif; background: #0A0A0A; color: #F8F8F8; 
   window.panelEliminarServicio = panelEliminarServicio;
   window.panelCambiarFoto     = panelCambiarFoto;
   window.cerrarSesion         = cerrarSesion;
+  window.panelToggleAlimentacion = panelToggleAlimentacion;
+  window.panelGuardarAlimentacion = panelGuardarAlimentacion;
+  window.panelBloqueoRapido = panelBloqueoRapido;
+  window.panelAgregarBloqueo = panelAgregarBloqueo;
+  window.panelEliminarBloqueo = panelEliminarBloqueo;
+
   window.panelGuardarDatos    = panelGuardarDatos;
   window.panelToggleDia       = panelToggleDia;
   window.panelGuardarHorarios = panelGuardarHorarios;
